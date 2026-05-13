@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Reference - AURA Documentation</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/api.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav class="nav">
+        <div class="nav-logo"><a href="index.html">AURA</a></div>
+        <div class="nav-links">
+            <a href="story.html" class="nav-link">Story</a>
+            <a href="models.html" class="nav-link">Models</a>
+            <a href="predictions.html" class="nav-link">Predictions</a>
+            <a href="api.html" class="nav-link active">API</a>
+            <a href="database.html" class="nav-link">Database</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span></button>
+        <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="story.html" class="mobile-link">Story</a>
+            <a href="models.html" class="mobile-link">Models</a>
+            <a href="predictions.html" class="mobile-link">Predictions</a>
+            <a href="api.html" class="mobile-link">API</a>
+            <a href="database.html" class="mobile-link">Database</a>
+        </div>
+    </div>
+
+    <canvas id="webgl"></canvas>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <span class="page-label">Chapter IV</span>
+                <h1 class="page-title">API Reference</h1>
+                <p class="page-subtitle">The language AURA speaks — 50+ endpoints, one unified intelligence</p>
+            </div>
+        </div>
+    </section>
+
+    <article class="content">
+        <div class="container-narrow">
+
+            <p class="lead">
+                Every prediction, every insight, every recommendation flows through a clean RESTful interface. 
+                JSON in, intelligence out. All endpoints return structured responses with consistent error handling.
+            </p>
+
+            <!-- Base URL -->
+            <div class="api-base">
+                <span class="api-base-label">Base URL</span>
+                <code>http://localhost:5000</code>
+            </div>
+
+            <!-- Health Logs -->
+            <section class="api-group">
+                <div class="api-group-header">
+                    <h2 class="api-group-title">Health Logs</h2>
+                    <p class="api-group-desc">Daily health metrics — the primary data source for all AI predictions.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <code class="endpoint-path">/api/health-logs</code>
+                        <span class="endpoint-tag">Paginated</span>
+                    </div>
+                    <p class="endpoint-desc">Retrieve all health logs. Supports pagination, date filtering, and sort order.</p>
+                    <div class="endpoint-details">
+                        <div class="detail-col">
+                            <div class="detail-label">Query Parameters</div>
+                            <div class="param-row"><code>page</code><span>integer, default 1</span></div>
+                            <div class="param-row"><code>per_page</code><span>integer, default 20, max 100</span></div>
+                            <div class="param-row"><code>sort_order</code><span>asc | desc, default desc</span></div>
+                            <div class="param-row"><code>start_date</code><span>YYYY-MM-DD</span></div>
+                            <div class="param-row"><code>end_date</code><span>YYYY-MM-DD</span></div>
+                        </div>
+                        <div class="detail-col">
+                            <div class="detail-label">Response 200</div>
+                            <pre class="code-response"><code><span class="cr-brace">{</span>
+  <span class="cr-key">"logs"</span><span class="cr-colon">:</span> <span class="cr-bracket">[</span><span class="cr-brace">{</span>
+    <span class="cr-key">"id"</span><span class="cr-colon">:</span> <span class="cr-num">184</span><span class="cr-comma">,</span>
+    <span class="cr-key">"date"</span><span class="cr-colon">:</span> <span class="cr-str">"2026-05-13"</span><span class="cr-comma">,</span>
+    <span class="cr-key">"mood"</span><span class="cr-colon">:</span> <span class="cr-num">7.5</span><span class="cr-comma">,</span>
+    <span class="cr-key">"energy"</span><span class="cr-colon">:</span> <span class="cr-num">8.0</span><span class="cr-comma">,</span>
+    <span class="cr-key">"stress"</span><span class="cr-colon">:</span> <span class="cr-num">3.5</span>
+  <span class="cr-brace">}</span><span class="cr-bracket">]</span><span class="cr-comma">,</span>
+  <span class="cr-key">"total"</span><span class="cr-colon">:</span> <span class="cr-num">184</span><span class="cr-comma">,</span>
+  <span class="cr-key">"page"</span><span class="cr-colon">:</span> <span class="cr-num">1</span>
+<span class="cr-brace">}</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <code class="endpoint-path">/api/health-logs</code>
+                    </div>
+                    <p class="endpoint-desc">Create a new daily health log entry. Triggers model retraining if threshold reached.</p>
+                    <div class="endpoint-details">
+                        <div class="detail-col">
+                            <div class="detail-label">Request Body</div>
+                            <pre class="code-request"><code><span class="cr-brace">{</span>
+  <span class="cr-key">"date"</span><span class="cr-colon">:</span> <span class="cr-str">"2026-05-13"</span><span class="cr-comma">,</span>
+  <span class="cr-key">"mood"</span><span class="cr-colon">:</span> <span class="cr-num">7.5</span><span class="cr-comma">,</span>
+  <span class="cr-key">"energy"</span><span class="cr-colon">:</span> <span class="cr-num">8.0</span><span class="cr-comma">,</span>
+  <span class="cr-key">"stress"</span><span class="cr-colon">:</span> <span class="cr-num">3.5</span><span class="cr-comma">,</span>
+  <span class="cr-key">"sleep_hours"</span><span class="cr-colon">:</span> <span class="cr-num">7.5</span><span class="cr-comma">,</span>
+  <span class="cr-key">"exercise_type"</span><span class="cr-colon">:</span> <span class="cr-str">"running"</span><span class="cr-comma">,</span>
+  <span class="cr-key">"exercise_minutes"</span><span class="cr-colon">:</span> <span class="cr-num">45</span><span class="cr-comma">,</span>
+  <span class="cr-key">"water_intake_ml"</span><span class="cr-colon">:</span> <span class="cr-num">2400</span>
+<span class="cr-brace">}</span></code></pre>
+                        </div>
+                        <div class="detail-col">
+                            <div class="detail-label">Response 201</div>
+                            <pre class="code-response"><code><span class="cr-brace">{</span>
+  <span class="cr-key">"id"</span><span class="cr-colon">:</span> <span class="cr-num">185</span><span class="cr-comma">,</span>
+  <span class="cr-key">"message"</span><span class="cr-colon">:</span> <span class="cr-str">"Health log created"</span><span class="cr-comma">,</span>
+  <span class="cr-key">"retrained"</span><span class="cr-colon">:</span> <span class="cr-bool">false</span>
+<span class="cr-brace">}</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method patch">PATCH</span>
+                        <code class="endpoint-path">/api/health-logs/:id</code>
+                    </div>
+                    <p class="endpoint-desc">Update specific fields of an existing health log.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method delete">DELETE</span>
+                        <code class="endpoint-path">/api/health-logs/:id</code>
+                    </div>
+                    <p class="endpoint-desc">Permanently delete a health log entry.</p>
+                </div>
+            </section>
+
+            <!-- Activity Logs -->
+            <section class="api-group">
+                <div class="api-group-header">
+                    <h2 class="api-group-title">Activity Logs</h2>
+                    <p class="api-group-desc">Real-time activity tracking with before/after energy measurements.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <code class="endpoint-path">/api/activity-logs</code>
+                        <span class="endpoint-tag">Paginated</span>
+                    </div>
+                    <p class="endpoint-desc">Retrieve activity logs. Filter by category, date range, or activity name.</p>
+                    <div class="endpoint-details">
+                        <div class="detail-col">
+                            <div class="detail-label">Query Parameters</div>
+                            <div class="param-row"><code>category</code><span>exercise | work | social | rest</span></div>
+                            <div class="param-row"><code>activity</code><span>string, partial match</span></div>
+                            <div class="param-row"><code>page</code><span>integer</span></div>
+                        </div>
+                        <div class="detail-col">
+                            <div class="detail-label">Response 200</div>
+                            <pre class="code-response"><code><span class="cr-brace">{</span>
+  <span class="cr-key">"logs"</span><span class="cr-colon">:</span> <span class="cr-bracket">[</span><span class="cr-brace">{</span>
+    <span class="cr-key">"activity"</span><span class="cr-colon">:</span> <span class="cr-str">"Morning Run"</span><span class="cr-comma">,</span>
+    <span class="cr-key">"energy_before"</span><span class="cr-colon">:</span> <span class="cr-num">6.0</span><span class="cr-comma">,</span>
+    <span class="cr-key">"energy_after"</span><span class="cr-colon">:</span> <span class="cr-num">8.5</span><span class="cr-comma">,</span>
+    <span class="cr-key">"duration_minutes"</span><span class="cr-colon">:</span> <span class="cr-num">45</span>
+  <span class="cr-brace">}</span><span class="cr-bracket">]</span>
+<span class="cr-brace">}</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <code class="endpoint-path">/api/activity-logs</code>
+                    </div>
+                    <p class="endpoint-desc">Log a completed activity with before/after energy measurements.</p>
+                </div>
+            </section>
+
+            <!-- AI & Predictions -->
+            <section class="api-group">
+                <div class="api-group-header">
+                    <h2 class="api-group-title">AI &amp; Predictions</h2>
+                    <p class="api-group-desc">The intelligence layer — train models, generate predictions, analyze influence.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <code class="endpoint-path">/api/train</code>
+                        <span class="endpoint-tag">Requires 5+ logs</span>
+                    </div>
+                    <p class="endpoint-desc">Train all five AI models on current health log data. Returns performance metrics.</p>
+                    <div class="endpoint-details">
+                        <div class="detail-col">
+                            <div class="detail-label">Response 200</div>
+                            <pre class="code-response"><code><span class="cr-brace">{</span>
+  <span class="cr-key">"status"</span><span class="cr-colon">:</span> <span class="cr-str">"trained"</span><span class="cr-comma">,</span>
+  <span class="cr-key">"samples"</span><span class="cr-colon">:</span> <span class="cr-num">146</span><span class="cr-comma">,</span>
+  <span class="cr-key">"metrics"</span><span class="cr-colon">:</span> <span class="cr-brace">{</span>
+    <span class="cr-key">"rmse"</span><span class="cr-colon">:</span> <span class="cr-num">0.84</span><span class="cr-comma">,</span>
+    <span class="cr-key">"mae"</span><span class="cr-colon">:</span> <span class="cr-num">0.67</span><span class="cr-comma">,</span>
+    <span class="cr-key">"r2"</span><span class="cr-colon">:</span> <span class="cr-num">0.82</span>
+  <span class="cr-brace">}</span>
+<span class="cr-brace">}</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <code class="endpoint-path">/api/predict</code>
+                    </div>
+                    <p class="endpoint-desc">Generate predictions for all 8 prediction types using current data.</p>
+                    <div class="endpoint-details">
+                        <div class="detail-col">
+                            <div class="detail-label">Response 200</div>
+                            <pre class="code-response"><code><span class="cr-brace">{</span>
+  <span class="cr-key">"energy_tomorrow"</span><span class="cr-colon">:</span> <span class="cr-num">7.8</span><span class="cr-comma">,</span>
+  <span class="cr-key">"mood_tomorrow"</span><span class="cr-colon">:</span> <span class="cr-num">7.2</span><span class="cr-comma">,</span>
+  <span class="cr-key">"burnout_risk"</span><span class="cr-colon">:</span> <span class="cr-num">0.18</span><span class="cr-comma">,</span>
+  <span class="cr-key">"performance_index"</span><span class="cr-colon">:</span> <span class="cr-num">0.74</span><span class="cr-comma">,</span>
+  <span class="cr-key">"recovery_needed"</span><span class="cr-colon">:</span> <span class="cr-bool">false</span><span class="cr-comma">,</span>
+  <span class="cr-key">"optimal_activity_time"</span><span class="cr-colon">:</span> <span class="cr-str">"09:00-11:00"</span>
+<span class="cr-brace">}</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <code class="endpoint-path">/api/influence</code>
+                    </div>
+                    <p class="endpoint-desc">Analyze causal influence between variables using the Bayesian Network.</p>
+                    <div class="endpoint-details">
+                        <div class="detail-col">
+                            <div class="detail-label">Request Body</div>
+                            <pre class="code-request"><code><span class="cr-brace">{</span>
+  <span class="cr-key">"variable"</span><span class="cr-colon">:</span> <span class="cr-str">"sleep_hours"</span><span class="cr-comma">,</span>
+  <span class="cr-key">"change"</span><span class="cr-colon">:</span> <span class="cr-num">+1.5</span>
+<span class="cr-brace">}</span></code></pre>
+                        </div>
+                        <div class="detail-col">
+                            <div class="detail-label">Response 200</div>
+                            <pre class="code-response"><code><span class="cr-brace">{</span>
+  <span class="cr-key">"direct_effects"</span><span class="cr-colon">:</span> <span class="cr-brace">{</span>
+    <span class="cr-key">"energy"</span><span class="cr-colon">:</span> <span class="cr-num">+1.2</span><span class="cr-comma">,</span>
+    <span class="cr-key">"mood"</span><span class="cr-colon">:</span> <span class="cr-num">+0.8</span>
+  <span class="cr-brace">}</span><span class="cr-comma">,</span>
+  <span class="cr-key">"indirect_effects"</span><span class="cr-colon">:</span> <span class="cr-brace">{</span>
+    <span class="cr-key">"stress"</span><span class="cr-colon">:</span> <span class="cr-num">-0.6</span>
+  <span class="cr-brace">}</span>
+<span class="cr-brace">}</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <code class="endpoint-path">/api/patterns</code>
+                    </div>
+                    <p class="endpoint-desc">Retrieve discovered behavioral patterns, correlations, and anomalies.</p>
+                </div>
+            </section>
+
+            <!-- Goals & Habits -->
+            <section class="api-group">
+                <div class="api-group-header">
+                    <h2 class="api-group-title">Goals &amp; Habits</h2>
+                    <p class="api-group-desc">AI-powered goal decomposition and habit tracking.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <code class="endpoint-path">/api/goals</code>
+                    </div>
+                    <p class="endpoint-desc">Retrieve all active goals with AI-generated milestones and progress tracking.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <code class="endpoint-path">/api/goals</code>
+                    </div>
+                    <p class="endpoint-desc">Create a new goal. AURA automatically decomposes it into actionable milestones.</p>
+                    <div class="endpoint-details">
+                        <div class="detail-col">
+                            <div class="detail-label">Request Body</div>
+                            <pre class="code-request"><code><span class="cr-brace">{</span>
+  <span class="cr-key">"title"</span><span class="cr-colon">:</span> <span class="cr-str">"Improve sleep quality"</span><span class="cr-comma">,</span>
+  <span class="cr-key">"target_metric"</span><span class="cr-colon">:</span> <span class="cr-str">"sleep_hours"</span><span class="cr-comma">,</span>
+  <span class="cr-key">"target_value"</span><span class="cr-colon">:</span> <span class="cr-num">8.0</span><span class="cr-comma">,</span>
+  <span class="cr-key">"deadline"</span><span class="cr-colon">:</span> <span class="cr-str">"2026-06-01"</span>
+<span class="cr-brace">}</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <code class="endpoint-path">/api/habits</code>
+                    </div>
+                    <p class="endpoint-desc">Retrieve habit tracking data with streak information and completion rates.</p>
+                </div>
+            </section>
+
+            <!-- Notifications -->
+            <section class="api-group">
+                <div class="api-group-header">
+                    <h2 class="api-group-title">Notifications</h2>
+                    <p class="api-group-desc">Intelligent alerts triggered by AI-detected patterns and thresholds.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <code class="endpoint-path">/api/notifications</code>
+                    </div>
+                    <p class="endpoint-desc">Retrieve pending and historical notifications with read status.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method patch">PATCH</span>
+                        <code class="endpoint-path">/api/notifications/:id/read</code>
+                    </div>
+                    <p class="endpoint-desc">Mark a notification as read.</p>
+                </div>
+            </section>
+
+            <div class="page-nav">
+                <a href="predictions.html" class="page-nav-link prev">
+                    <span class="page-nav-label">Previous</span>
+                    <span class="page-nav-title">← Predictions</span>
+                </a>
+                <a href="database.html" class="page-nav-link next">
+                    <span class="page-nav-label">Next</span>
+                    <span class="page-nav-title">Database Schema →</span>
+                </a>
+            </div>
+        </div>
+    </article>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">AURA</div>
+                    <p class="footer-tagline">Intelligent Life Documentation</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Documentation</h4>
+                        <a href="story.html">Story</a>
+                        <a href="models.html">Models</a>
+                        <a href="predictions.html">Predictions</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Technical</h4>
+                        <a href="api.html">API Reference</a>
+                        <a href="database.html">Database Schema</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURA. Built with precision and passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

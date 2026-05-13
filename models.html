@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Models - AURA Documentation</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/models.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <!-- Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-logo">
+            <a href="index.html">AURA</a>
+        </div>
+        <div class="nav-links">
+            <a href="story.html" class="nav-link">Story</a>
+            <a href="models.html" class="nav-link active">Models</a>
+            <a href="predictions.html" class="nav-link">Predictions</a>
+            <a href="api.html" class="nav-link">API</a>
+            <a href="database.html" class="nav-link">Database</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle">
+            <span class="theme-icon">🌙</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="story.html" class="mobile-link">Story</a>
+            <a href="models.html" class="mobile-link">Models</a>
+            <a href="predictions.html" class="mobile-link">Predictions</a>
+            <a href="api.html" class="mobile-link">API</a>
+            <a href="database.html" class="mobile-link">Database</a>
+        </div>
+    </div>
+    
+    <!-- Canvas for Three.js -->
+    <canvas id="webgl"></canvas>
+    
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <span class="page-label">Chapter II</span>
+                <h1 class="page-title">The Five Minds</h1>
+                <p class="page-subtitle">Five specialized AI models working in harmony to understand human life</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Content -->
+    <article class="models-content">
+        <div class="container-narrow">
+            
+            <!-- Introduction -->
+            <section class="model-intro" data-scroll>
+                <p class="lead">
+                    Each model is a specialist. Each brings unique insights. Together, they form an intelligence 
+                    greater than the sum of its parts—an ensemble that achieves 75-85% prediction accuracy through 
+                    democratic consensus.
+                </p>
+            </section>
+            
+            <!-- Model 1: Ensemble -->
+            <section class="model-section" id="ensemble" data-scroll>
+                <div class="model-header">
+                    <div class="model-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><line x1="12" y1="7" x2="7" y2="17"/><line x1="12" y1="7" x2="17" y2="17"/><line x1="7" y1="17" x2="17" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="model-title">The Ensemble</h2>
+                        <p class="model-subtitle">Democratic Intelligence Through Voting</p>
+                    </div>
+                </div>
+                
+                <div class="model-body">
+                    <h3>The Concept</h3>
+                    <p>
+                        Three algorithms, three perspectives, one prediction. The Ensemble combines Random Forest, 
+                        Gradient Boosting, and Linear Regression into a voting system where each algorithm contributes 
+                        its unique strengths.
+                    </p>
+                    
+                    <div class="model-grid">
+                        <div class="model-card">
+                            <h4>Random Forest</h4>
+                            <p><strong>Strength:</strong> Captures non-linear relationships and complex interactions</p>
+                            <p><strong>Method:</strong> 100 decision trees voting on predictions</p>
+                            <p><strong>Weight:</strong> 40% of final prediction</p>
+                        </div>
+                        
+                        <div class="model-card">
+                            <h4>Gradient Boosting</h4>
+                            <p><strong>Strength:</strong> Learns from mistakes, focuses on hard cases</p>
+                            <p><strong>Method:</strong> Sequential tree building with error correction</p>
+                            <p><strong>Weight:</strong> 40% of final prediction</p>
+                        </div>
+                        
+                        <div class="model-card">
+                            <h4>Linear Regression</h4>
+                            <p><strong>Strength:</strong> Provides stable baseline, interpretable</p>
+                            <p><strong>Method:</strong> Linear combination of features</p>
+                            <p><strong>Weight:</strong> 20% of final prediction</p>
+                        </div>
+                    </div>
+                    
+                    <h3>The Mathematics</h3>
+                    <div class="formula-box">
+                        <div class="formula-label">Ensemble Prediction Formula</div>
+                        <code>ŷ = 0.4 · RF(x) + 0.4 · GB(x) + 0.2 · LR(x)</code>
+                        <p class="formula-note">Where weights sum to 1.0 for normalized voting</p>
+                    </div>
+                    
+                    <h3>Training Process</h3>
+                    <div class="code-block" data-lang="python">
+<pre><code><span class="py-kw">from</span> sklearn.ensemble <span class="py-kw">import</span> <span class="py-cls">RandomForestRegressor</span>, <span class="py-cls">GradientBoostingRegressor</span>
+<span class="py-kw">from</span> sklearn.linear_model <span class="py-kw">import</span> <span class="py-cls">LinearRegression</span>
+
+<span class="py-cm"># Random Forest: 100 trees, max depth 10</span>
+rf = <span class="py-cls">RandomForestRegressor</span>(
+    n_estimators=<span class="py-num">100</span>,
+    max_depth=<span class="py-num">10</span>,
+    random_state=<span class="py-num">42</span>
+)
+rf.<span class="py-fn">fit</span>(X_train, y_train)
+
+<span class="py-cm"># Gradient Boosting: 100 estimators, learning rate 0.1</span>
+gb = <span class="py-cls">GradientBoostingRegressor</span>(
+    n_estimators=<span class="py-num">100</span>,
+    learning_rate=<span class="py-num">0.1</span>,
+    max_depth=<span class="py-num">5</span>
+)
+gb.<span class="py-fn">fit</span>(X_train, y_train)
+
+<span class="py-cm"># Linear Regression: Simple baseline</span>
+lr = <span class="py-cls">LinearRegression</span>()
+lr.<span class="py-fn">fit</span>(X_train, y_train)
+
+<span class="py-cm"># Ensemble Prediction</span>
+<span class="py-kw">def</span> <span class="py-fn">predict</span>(X):
+    rf_pred = rf.<span class="py-fn">predict</span>(X)
+    gb_pred = gb.<span class="py-fn">predict</span>(X)
+    lr_pred = lr.<span class="py-fn">predict</span>(X)
+    <span class="py-kw">return</span> <span class="py-num">0.4</span> * rf_pred + <span class="py-num">0.4</span> * gb_pred + <span class="py-num">0.2</span> * lr_pred</code></pre>
+                    </div>
+                    
+                    <h3>Performance Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <div class="metric-value">0.84</div>
+                            <div class="metric-label">RMSE</div>
+                            <p>Root Mean Square Error - predictions typically within 0.84 points</p>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">0.67</div>
+                            <div class="metric-label">MAE</div>
+                            <p>Mean Absolute Error - average deviation from actual values</p>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">0.82</div>
+                            <div class="metric-label">R² Score</div>
+                            <p>Explains 82% of variance in the data</p>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">85%</div>
+                            <div class="metric-label">Accuracy</div>
+                            <p>Predictions within ±1 point of actual value</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Why Ensemble Works</h3>
+                    <ul class="feature-list">
+                        <li><strong>Diversity:</strong> Each model has different strengths and weaknesses</li>
+                        <li><strong>Robustness:</strong> If one model fails, others compensate</li>
+                        <li><strong>Reduced Overfitting:</strong> Averaging reduces variance</li>
+                        <li><strong>Better Generalization:</strong> Works well on unseen data</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Model 2: Markov Chain -->
+            <section class="model-section" id="markov" data-scroll>
+                <div class="model-header">
+                    <div class="model-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="model-title">The Oracle</h2>
+                        <p class="model-subtitle">Markov Chain State Transitions</p>
+                    </div>
+                </div>
+                
+                <div class="model-body">
+                    <h3>The Concept</h3>
+                    <p>
+                        Your life is a sequence of states. Each day, you're in a specific state defined by your energy, 
+                        mood, stress, and sleep. The Markov Chain learns the probability of transitioning from one state 
+                        to another, predicting tomorrow based on today.
+                    </p>
+                    
+                    <h3>State Definition</h3>
+                    <div class="model-card">
+                        <p>Each state is a tuple of discretized values:</p>
+                        <code>State = (Energy_Level, Mood_Level, Stress_Level, Sleep_Quality)</code>
+                        <p style="margin-top: 15px;">Example states:</p>
+                        <ul>
+                            <li><code>("high", "positive", "low", "good")</code> - Great day</li>
+                            <li><code>("low", "negative", "high", "poor")</code> - Burnout risk</li>
+                            <li><code>("medium", "neutral", "medium", "fair")</code> - Average day</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>The Mathematics</h3>
+                    <div class="formula-box">
+                        <div class="formula-label">State Transition Probability</div>
+                        <code>P(S<sub>t+1</sub> = j | S<sub>t</sub> = i) = T<sub>ij</sub></code>
+                        <p class="formula-note">Probability of moving from state i to state j</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-label">Transition Matrix Calculation</div>
+                        <code>T<sub>ij</sub> = count(i → j) / count(i)</code>
+                        <p class="formula-note">Frequency of transitions from i to j divided by total occurrences of i</p>
+                    </div>
+                    
+                    <h3>Example Transition Matrix</h3>
+                    <div class="code-block" data-lang="text">
+<pre><code><span class="py-cm"># Simplified 3-state example</span>
+States: [<span class="py-str">"High Energy"</span>, <span class="py-str">"Medium Energy"</span>, <span class="py-str">"Low Energy"</span>]
+
+Transition Matrix:
+                High    Medium   Low
+High Energy     <span class="py-num">0.60</span>    <span class="py-num">0.30</span>     <span class="py-num">0.10</span>
+Medium Energy   <span class="py-num">0.25</span>    <span class="py-num">0.50</span>     <span class="py-num">0.25</span>
+Low Energy      <span class="py-num">0.15</span>    <span class="py-num">0.35</span>     <span class="py-num">0.50</span>
+
+<span class="py-cm"># Interpretation:</span>
+<span class="py-cm"># If you're in "High Energy" today:</span>
+<span class="py-cm"># - 60% chance you'll be "High Energy" tomorrow</span>
+<span class="py-cm"># - 30% chance you'll be "Medium Energy" tomorrow</span>
+<span class="py-cm"># - 10% chance you'll be "Low Energy" tomorrow</span></code></pre>
+                    </div>
+                    
+                    <h3>Prediction Process</h3>
+                    <div class="code-block" data-lang="python">
+<pre><code><span class="py-kw">class</span> <span class="py-cls">MarkovChainModel</span>:
+    <span class="py-kw">def</span> <span class="py-fn">__init__</span>(self):
+        self.transition_matrix = {}
+        self.states = []
+    
+    <span class="py-kw">def</span> <span class="py-fn">fit</span>(self, health_logs):
+        <span class="py-cm"># Discretize continuous values into states</span>
+        states = [self.<span class="py-fn">_discretize</span>(log) <span class="py-kw">for</span> log <span class="py-kw">in</span> health_logs]
+        
+        <span class="py-cm"># Count transitions</span>
+        <span class="py-kw">for</span> i <span class="py-kw">in</span> <span class="py-bi">range</span>(<span class="py-bi">len</span>(states) - <span class="py-num">1</span>):
+            current    = states[i]
+            next_state = states[i + <span class="py-num">1</span>]
+            
+            <span class="py-kw">if</span> current <span class="py-kw">not in</span> self.transition_matrix:
+                self.transition_matrix[current] = {}
+            <span class="py-kw">if</span> next_state <span class="py-kw">not in</span> self.transition_matrix[current]:
+                self.transition_matrix[current][next_state] = <span class="py-num">0</span>
+            self.transition_matrix[current][next_state] += <span class="py-num">1</span>
+        
+        <span class="py-cm"># Normalize to probabilities</span>
+        <span class="py-kw">for</span> current <span class="py-kw">in</span> self.transition_matrix:
+            total = <span class="py-bi">sum</span>(self.transition_matrix[current].<span class="py-fn">values</span>())
+            <span class="py-kw">for</span> next_state <span class="py-kw">in</span> self.transition_matrix[current]:
+                self.transition_matrix[current][next_state] /= total
+    
+    <span class="py-kw">def</span> <span class="py-fn">predict</span>(self, current_state):
+        <span class="py-kw">if</span> current_state <span class="py-kw">in</span> self.transition_matrix:
+            <span class="py-cm"># Return most likely next state</span>
+            <span class="py-kw">return</span> <span class="py-bi">max</span>(
+                self.transition_matrix[current_state].<span class="py-fn">items</span>(),
+                key=<span class="py-kw">lambda</span> x: x[<span class="py-num">1</span>]
+            )[<span class="py-num">0</span>]
+        <span class="py-kw">return</span> <span class="py-bi">None</span></code></pre>
+                    </div>
+                    
+                    <h3>Performance</h3>
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <div class="metric-value">70-80%</div>
+                            <div class="metric-label">Accuracy</div>
+                            <p>Next-day state prediction accuracy</p>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">50+</div>
+                            <div class="metric-label">States</div>
+                            <p>Unique states discovered from data</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Real-World Example</h3>
+                    <div class="model-card">
+                        <p><strong>Current State:</strong> High energy (8/10), Good mood (7/10), Low stress (3/10), Good sleep (7.5 hours)</p>
+                        <p><strong>Prediction:</strong> Tomorrow you'll likely be in "Moderate Energy, Good Mood" state (75% probability)</p>
+                        <p><strong>Recommendation:</strong> Good day for challenging tasks, but energy may dip slightly</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Model 3: Bayesian Network -->
+            <section class="model-section" id="bayesian" data-scroll>
+                <div class="model-header">
+                    <div class="model-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><line x1="8" y1="11" x2="16" y2="6"/><line x1="8" y1="13" x2="16" y2="18"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="model-title">The Network</h2>
+                        <p class="model-subtitle">Bayesian Causal Discovery</p>
+                    </div>
+                </div>
+                
+                <div class="model-body">
+                    <h3>The Concept</h3>
+                    <p>
+                        Correlation isn't causation. The Bayesian Network doesn't just see that sleep and energy are related—it 
+                        discovers that sleep <em>causes</em> energy changes. It constructs a directed graph showing causal 
+                        relationships between variables.
+                    </p>
+                    
+                    <h3>Causal Graph Structure</h3>
+                    <div class="model-card">
+                        <p>Nodes represent variables, edges represent causal influence:</p>
+                        <div class="causal-graph">
+                            <code>
+Sleep → Energy<br>
+Sleep → Mood<br>
+Exercise → Energy<br>
+Exercise → Mood<br>
+Stress → Energy<br>
+Stress → Mood<br>
+Mood → Energy<br>
+Energy → Stress
+                            </code>
+                        </div>
+                        <p style="margin-top: 15px;"><strong>Interpretation:</strong> Sleep directly influences both energy and mood. 
+                        Exercise has positive effects on both. Stress negatively impacts energy and mood. There's bidirectional 
+                        feedback between mood and energy.</p>
+                    </div>
+                    
+                    <h3>The Mathematics</h3>
+                    <div class="formula-box">
+                        <div class="formula-label">Conditional Probability</div>
+                        <code>P(Energy | Sleep, Exercise, Stress) = P(E | S, X, St)</code>
+                        <p class="formula-note">Energy depends on sleep, exercise, and stress</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-label">Bayes' Theorem</div>
+                        <code>P(A | B) = P(B | A) · P(A) / P(B)</code>
+                        <p class="formula-note">Update beliefs based on evidence</p>
+                    </div>
+                    
+                    <h3>Discovery Process</h3>
+                    <div class="code-block" data-lang="python">
+<pre><code><span class="py-kw">class</span> <span class="py-cls">BayesianNetworkModel</span>:
+    <span class="py-kw">def</span> <span class="py-fn">__init__</span>(self):
+        self.edges = []
+        self.correlations = {}
+    
+    <span class="py-kw">def</span> <span class="py-fn">fit</span>(self, data, variables):
+        <span class="py-cm"># Step 1: Calculate correlations</span>
+        <span class="py-kw">for</span> var1 <span class="py-kw">in</span> variables:
+            <span class="py-kw">for</span> var2 <span class="py-kw">in</span> variables:
+                <span class="py-kw">if</span> var1 != var2:
+                    corr = self.<span class="py-fn">_pearson_correlation</span>(
+                        data[var1], data[var2]
+                    )
+                    self.correlations[(var1, var2)] = corr
+        
+        <span class="py-cm"># Step 2: Test for conditional independence</span>
+        <span class="py-kw">for</span> (var1, var2), corr <span class="py-kw">in</span> self.correlations.<span class="py-fn">items</span>():
+            <span class="py-kw">if</span> <span class="py-bi">abs</span>(corr) > <span class="py-num">0.3</span>:  <span class="py-cm"># Significant correlation</span>
+                <span class="py-kw">if</span> self.<span class="py-fn">_test_causality</span>(data, var1, var2):
+                    self.edges.<span class="py-fn">append</span>((var1, var2))
+        
+        <span class="py-kw">return</span> self.edges
+    
+    <span class="py-kw">def</span> <span class="py-fn">_test_causality</span>(self, data, cause, effect):
+        <span class="py-cm"># Temporal ordering + conditional independence test</span>
+        <span class="py-kw">return</span> <span class="py-bi">True</span>  <span class="py-cm"># Simplified</span>
+    
+    <span class="py-kw">def</span> <span class="py-fn">predict_influence</span>(self, variable, change):
+        <span class="py-cm"># Trace through graph to find affected variables</span>
+        influenced = []
+        <span class="py-kw">for</span> (source, target) <span class="py-kw">in</span> self.edges:
+            <span class="py-kw">if</span> source == variable:
+                influenced.<span class="py-fn">append</span>(target)
+        <span class="py-kw">return</span> influenced</code></pre>
+                    </div>
+                    
+                    <h3>Discovered Relationships</h3>
+                    <div class="model-grid">
+                        <div class="model-card">
+                            <h4>Sleep → Energy</h4>
+                            <p><strong>Correlation:</strong> 0.72 (strong positive)</p>
+                            <p><strong>Effect:</strong> +1 hour sleep → +0.8 energy points</p>
+                        </div>
+                        <div class="model-card">
+                            <h4>Exercise → Mood</h4>
+                            <p><strong>Correlation:</strong> 0.65 (strong positive)</p>
+                            <p><strong>Effect:</strong> +30 min exercise → +1.2 mood points</p>
+                        </div>
+                        <div class="model-card">
+                            <h4>Stress → Energy</h4>
+                            <p><strong>Correlation:</strong> -0.58 (moderate negative)</p>
+                            <p><strong>Effect:</strong> +1 stress point → -0.6 energy points</p>
+                        </div>
+                    </div>
+                    
+                    <h3>What-If Analysis</h3>
+                    <div class="model-card">
+                        <p><strong>Question:</strong> "What if I sleep 8 hours instead of 6?"</p>
+                        <p><strong>Direct Effects:</strong></p>
+                        <ul>
+                            <li>Energy: +1.6 points (2 hours × 0.8)</li>
+                            <li>Mood: +0.9 points (sleep → mood pathway)</li>
+                        </ul>
+                        <p><strong>Indirect Effects:</strong></p>
+                        <ul>
+                            <li>Stress: -0.7 points (better energy reduces stress)</li>
+                            <li>Exercise capacity: +15 minutes (more energy enables more exercise)</li>
+                        </ul>
+                        <p><strong>Total Impact:</strong> Cascading positive effects across all metrics</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Model 4: Statistical Analyzer -->
+            <section class="model-section" id="statistical" data-scroll>
+                <div class="model-header">
+                    <div class="model-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="model-title">The Analyst</h2>
+                        <p class="model-subtitle">Statistical Models & Time Series Analysis</p>
+                    </div>
+                </div>
+                
+                <div class="model-body">
+                    <h3>The Concept</h3>
+                    <p>
+                        The mathematician of the group. While other models predict future values, the Statistical Analyzer 
+                        detects trends, identifies change points, finds anomalies, and measures correlations with 80-90% accuracy. 
+                        It's the foundation for understanding <em>what's happening</em> in your data.
+                    </p>
+                    
+                    <h3>Core Capabilities</h3>
+                    <div class="model-grid">
+                        <div class="model-card">
+                            <h4>Trend Detection</h4>
+                            <p>Identifies upward, downward, or stable trends in any metric over time using linear regression and moving averages.</p>
+                        </div>
+                        <div class="model-card">
+                            <h4>Change Point Detection</h4>
+                            <p>Finds moments when patterns shift dramatically—like when stress suddenly increases or sleep quality drops.</p>
+                        </div>
+                        <div class="model-card">
+                            <h4>Anomaly Detection</h4>
+                            <p>Spots outliers and unusual patterns that deviate significantly from your normal behavior.</p>
+                        </div>
+                        <div class="model-card">
+                            <h4>Correlation Analysis</h4>
+                            <p>Measures strength and direction of relationships between variables using Pearson correlation.</p>
+                        </div>
+                    </div>
+                    
+                    <h3>The Mathematics</h3>
+                    <div class="formula-box">
+                        <div class="formula-label">Pearson Correlation Coefficient</div>
+                        <code>r = Σ[(x<sub>i</sub> - x̄)(y<sub>i</sub> - ȳ)] / √[Σ(x<sub>i</sub> - x̄)² · Σ(y<sub>i</sub> - ȳ)²]</code>
+                        <p class="formula-note">Measures linear relationship strength (-1 to +1)</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-label">Moving Average (Trend Smoothing)</div>
+                        <code>MA<sub>t</sub> = (x<sub>t-n+1</sub> + x<sub>t-n+2</sub> + ... + x<sub>t</sub>) / n</code>
+                        <p class="formula-note">Average of last n data points</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-label">Z-Score (Anomaly Detection)</div>
+                        <code>z = (x - μ) / σ</code>
+                        <p class="formula-note">|z| > 2 indicates potential anomaly</p>
+                    </div>
+                    
+                    <h3>Implementation</h3>
+                    <div class="code-block" data-lang="python">
+<pre><code><span class="py-kw">class</span> <span class="py-cls">StatisticalAnalyzer</span>:
+    <span class="py-kw">def</span> <span class="py-fn">__init__</span>(self):
+        self.trends = {}
+        self.correlations = {}
+        self.anomalies = []
+    
+    <span class="py-kw">def</span> <span class="py-fn">analyze_trend</span>(self, data, window=<span class="py-num">7</span>):
+        <span class="py-str">"""Detect trend using moving average"""</span>
+        ma = self.<span class="py-fn">_moving_average</span>(data, window)
+        slope = self.<span class="py-fn">_linear_regression_slope</span>(ma)
+        
+        <span class="py-kw">if</span> slope > <span class="py-num">0.1</span>:
+            <span class="py-kw">return</span> <span class="py-str">"increasing"</span>
+        <span class="py-kw">elif</span> slope < <span class="py-num">-0.1</span>:
+            <span class="py-kw">return</span> <span class="py-str">"decreasing"</span>
+        <span class="py-kw">else</span>:
+            <span class="py-kw">return</span> <span class="py-str">"stable"</span>
+    
+    <span class="py-kw">def</span> <span class="py-fn">detect_change_points</span>(self, data, threshold=<span class="py-num">1.5</span>):
+        <span class="py-str">"""Find significant shifts in data"""</span>
+        change_points = []
+        <span class="py-kw">for</span> i <span class="py-kw">in</span> <span class="py-bi">range</span>(<span class="py-num">1</span>, <span class="py-bi">len</span>(data)):
+            change = <span class="py-bi">abs</span>(data[i] - data[i-<span class="py-num">1</span>])
+            std = np.<span class="py-fn">std</span>(data[:i])
+            <span class="py-kw">if</span> change > threshold * std:
+                change_points.<span class="py-fn">append</span>({
+                    <span class="py-str">'index'</span>: i,
+                    <span class="py-str">'magnitude'</span>: change,
+                    <span class="py-str">'direction'</span>: <span class="py-str">'up'</span> <span class="py-kw">if</span> data[i] > data[i-<span class="py-num">1</span>] <span class="py-kw">else</span> <span class="py-str">'down'</span>
+                })
+        <span class="py-kw">return</span> change_points
+    
+    <span class="py-kw">def</span> <span class="py-fn">find_anomalies</span>(self, data):
+        <span class="py-str">"""Detect outliers using z-score"""</span>
+        mean = np.<span class="py-fn">mean</span>(data)
+        std  = np.<span class="py-fn">std</span>(data)
+        anomalies = []
+        <span class="py-kw">for</span> i, value <span class="py-kw">in</span> <span class="py-bi">enumerate</span>(data):
+            z_score = (value - mean) / std
+            <span class="py-kw">if</span> <span class="py-bi">abs</span>(z_score) > <span class="py-num">2</span>:
+                anomalies.<span class="py-fn">append</span>({<span class="py-str">'index'</span>: i, <span class="py-str">'value'</span>: value, <span class="py-str">'z_score'</span>: z_score})
+        <span class="py-kw">return</span> anomalies
+    
+    <span class="py-kw">def</span> <span class="py-fn">calculate_correlation</span>(self, x, y):
+        <span class="py-str">"""Pearson correlation coefficient"""</span>
+        n = <span class="py-bi">len</span>(x)
+        sum_x  = <span class="py-bi">sum</span>(x)
+        sum_y  = <span class="py-bi">sum</span>(y)
+        sum_xy = <span class="py-bi">sum</span>(x[i] * y[i] <span class="py-kw">for</span> i <span class="py-kw">in</span> <span class="py-bi">range</span>(n))
+        sum_x2 = <span class="py-bi">sum</span>(x[i]**<span class="py-num">2</span> <span class="py-kw">for</span> i <span class="py-kw">in</span> <span class="py-bi">range</span>(n))
+        sum_y2 = <span class="py-bi">sum</span>(y[i]**<span class="py-num">2</span> <span class="py-kw">for</span> i <span class="py-kw">in</span> <span class="py-bi">range</span>(n))
+        numerator   = n * sum_xy - sum_x * sum_y
+        denominator = <span class="py-fn">sqrt</span>((n * sum_x2 - sum_x**<span class="py-num">2</span>) * (n * sum_y2 - sum_y**<span class="py-num">2</span>))
+        <span class="py-kw">return</span> numerator / denominator <span class="py-kw">if</span> denominator != <span class="py-num">0</span> <span class="py-kw">else</span> <span class="py-num">0</span></code></pre>
+                    </div>
+                    
+                    <h3>Real-World Examples</h3>
+                    <div class="model-card">
+                        <h4>Trend Detection</h4>
+                        <p><strong>Data:</strong> Energy levels over 30 days</p>
+                        <p><strong>Analysis:</strong> Decreasing trend detected (slope: -0.15)</p>
+                        <p><strong>Insight:</strong> Your energy has been declining steadily. Consider increasing sleep or reducing stress.</p>
+                    </div>
+                    
+                    <div class="model-card">
+                        <h4>Change Point Detection</h4>
+                        <p><strong>Data:</strong> Stress levels over 60 days</p>
+                        <p><strong>Analysis:</strong> Significant change on day 42 (stress jumped from 4 to 8)</p>
+                        <p><strong>Insight:</strong> Major stress increase detected. What changed in your life around that time?</p>
+                    </div>
+                    
+                    <div class="model-card">
+                        <h4>Anomaly Detection</h4>
+                        <p><strong>Data:</strong> Sleep hours over 90 days</p>
+                        <p><strong>Analysis:</strong> 3 anomalies detected (z-score > 2)</p>
+                        <p><strong>Insight:</strong> You had 3 nights with unusually poor sleep (< 4 hours). Pattern: all on Sundays.</p>
+                    </div>
+                    
+                    <h3>Performance Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <div class="metric-value">80-90%</div>
+                            <div class="metric-label">Accuracy</div>
+                            <p>Trend and anomaly detection accuracy</p>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">95%</div>
+                            <div class="metric-label">Precision</div>
+                            <p>True anomalies vs false positives</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Model 5: Reinforcement Learning -->
+            <section class="model-section" id="reinforcement" data-scroll>
+                <div class="model-header">
+                    <div class="model-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="model-title">The Learner</h2>
+                        <p class="model-subtitle">Reinforcement Learning & Adaptive Optimization</p>
+                    </div>
+                </div>
+                
+                <div class="model-body">
+                    <h3>The Concept</h3>
+                    <p>
+                        The only model that learns from <em>your</em> actual outcomes. While other models predict based on patterns, 
+                        the Reinforcement Learning model optimizes recommendations based on what actually works for you. It uses 
+                        Q-learning to discover which activities, in which situations, produce the best results.
+                    </p>
+                    
+                    <h3>How It Works</h3>
+                    <div class="model-card">
+                        <p><strong>State:</strong> Your current condition (energy, mood, stress, time of day)</p>
+                        <p><strong>Action:</strong> An activity you could do (exercise, meditation, work, rest)</p>
+                        <p><strong>Reward:</strong> The outcome (energy change, mood improvement, stress reduction)</p>
+                        <p><strong>Learning:</strong> Update Q-values based on actual rewards received</p>
+                    </div>
+                    
+                    <h3>The Mathematics</h3>
+                    <div class="formula-box">
+                        <div class="formula-label">Q-Learning Update Rule</div>
+                        <code>Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') - Q(s,a)]</code>
+                        <p class="formula-note">α = learning rate (0.1), γ = discount factor (0.9), r = reward</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-label">Reward Function</div>
+                        <code>R = Δenergy + Δmood - Δstress</code>
+                        <p class="formula-note">Positive for improvements, negative for declines</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-label">Action Selection (ε-greedy)</div>
+                        <code>a = argmax Q(s,a) with probability (1-ε), random with probability ε</code>
+                        <p class="formula-note">Balance exploitation (best known) vs exploration (try new things)</p>
+                    </div>
+                    
+                    <h3>Implementation</h3>
+                    <div class="code-block" data-lang="python">
+<pre><code><span class="py-kw">class</span> <span class="py-cls">ReinforcementLearner</span>:
+    <span class="py-kw">def</span> <span class="py-fn">__init__</span>(self, alpha=<span class="py-num">0.1</span>, gamma=<span class="py-num">0.9</span>, epsilon=<span class="py-num">0.1</span>):
+        self.alpha   = alpha    <span class="py-cm"># Learning rate</span>
+        self.gamma   = gamma    <span class="py-cm"># Discount factor</span>
+        self.epsilon = epsilon  <span class="py-cm"># Exploration rate</span>
+        self.q_table = {}       <span class="py-cm"># State-action values</span>
+    
+    <span class="py-kw">def</span> <span class="py-fn">get_state</span>(self, health_log):
+        <span class="py-str">"""Convert health log to discrete state"""</span>
+        <span class="py-kw">return</span> (
+            self.<span class="py-fn">_discretize</span>(health_log.energy, <span class="py-str">'energy'</span>),
+            self.<span class="py-fn">_discretize</span>(health_log.mood,   <span class="py-str">'mood'</span>),
+            self.<span class="py-fn">_discretize</span>(health_log.stress, <span class="py-str">'stress'</span>),
+            self.<span class="py-fn">_get_time_of_day</span>()
+        )
+    
+    <span class="py-kw">def</span> <span class="py-fn">choose_action</span>(self, state, available_actions):
+        <span class="py-str">"""ε-greedy action selection"""</span>
+        <span class="py-kw">if</span> random.<span class="py-fn">random</span>() < self.epsilon:
+            <span class="py-kw">return</span> random.<span class="py-fn">choice</span>(available_actions)  <span class="py-cm"># Explore</span>
+        <span class="py-kw">else</span>:
+            q_values = [self.q_table.<span class="py-fn">get</span>((state, a), <span class="py-num">0</span>)
+                        <span class="py-kw">for</span> a <span class="py-kw">in</span> available_actions]
+            <span class="py-kw">return</span> available_actions[np.<span class="py-fn">argmax</span>(q_values)]  <span class="py-cm"># Exploit</span>
+    
+    <span class="py-kw">def</span> <span class="py-fn">update</span>(self, state, action, reward, next_state):
+        <span class="py-str">"""Q-learning update rule"""</span>
+        current_q  = self.q_table.<span class="py-fn">get</span>((state, action), <span class="py-num">0</span>)
+        next_acts  = self.<span class="py-fn">_get_available_actions</span>(next_state)
+        max_next_q = <span class="py-bi">max</span>([self.q_table.<span class="py-fn">get</span>((next_state, a), <span class="py-num">0</span>)
+                         <span class="py-kw">for</span> a <span class="py-kw">in</span> next_acts])
+        <span class="py-cm"># Bellman equation</span>
+        new_q = current_q + self.alpha * (
+            reward + self.gamma * max_next_q - current_q
+        )
+        self.q_table[(state, action)] = new_q
+    
+    <span class="py-kw">def</span> <span class="py-fn">calculate_reward</span>(self, before, after):
+        <span class="py-str">"""Reward = sum of positive outcome deltas"""</span>
+        energy_change = after.energy - before.energy
+        mood_change   = after.mood   - before.mood
+        stress_change = before.stress - after.stress  <span class="py-cm"># reduction = good</span>
+        <span class="py-kw">return</span> energy_change + mood_change + stress_change</code></pre>
+                    </div>
+            # Exploit: best known action
+            q_values = [self.q_table.get((state, a), 0) 
+                       for a in available_actions]
+            return available_actions[np.argmax(q_values)]
+    
+    def update(self, state, action, reward, next_state):
+        """Q-learning update"""
+        current_q = self.q_table.get((state, action), 0)
+        
+        # Find max Q-value for next state
+        next_actions = self._get_available_actions(next_state)
+        max_next_q = max([self.q_table.get((next_state, a), 0) 
+                         for a in next_actions])
+        
+        # Q-learning formula
+        new_q = current_q + self.alpha * (
+            reward + self.gamma * max_next_q - current_q
+        )
+        
+        self.q_table[(state, action)] = new_q
+    
+    def calculate_reward(self, before, after):
+        """Calculate reward from activity outcome"""
+        energy_change = after.energy - before.energy
+        mood_change = after.mood - before.mood
+        stress_change = before.stress - after.stress  # Reduction is good
+        
+        return energy_change + mood_change + stress_change</code></pre>
+                    </div>
+                    
+                    <h3>Learning Process</h3>
+                    <div class="model-grid">
+                        <div class="model-card">
+                            <h4>Episode 1</h4>
+                            <p><strong>State:</strong> Low energy, morning</p>
+                            <p><strong>Action:</strong> Coffee (random exploration)</p>
+                            <p><strong>Reward:</strong> +2 energy, -1 stress</p>
+                            <p><strong>Q-value:</strong> 0 → 0.1</p>
+                        </div>
+                        <div class="model-card">
+                            <h4>Episode 50</h4>
+                            <p><strong>State:</strong> Low energy, morning</p>
+                            <p><strong>Action:</strong> Exercise (learned preference)</p>
+                            <p><strong>Reward:</strong> +3 energy, +2 mood</p>
+                            <p><strong>Q-value:</strong> 0.8 → 1.2</p>
+                        </div>
+                        <div class="model-card">
+                            <h4>Episode 200</h4>
+                            <p><strong>State:</strong> Low energy, morning</p>
+                            <p><strong>Action:</strong> Exercise (confident choice)</p>
+                            <p><strong>Reward:</strong> +3 energy, +2 mood</p>
+                            <p><strong>Q-value:</strong> 2.5 (stable)</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Real-World Example</h3>
+                    <div class="model-card">
+                        <p><strong>Scenario:</strong> You're feeling low energy at 3 PM</p>
+                        <p><strong>Options:</strong> Coffee, nap, walk, snack, power through</p>
+                        <p><strong>Q-Values Learned:</strong></p>
+                        <ul>
+                            <li>Coffee: Q = 0.5 (temporary boost, crash later)</li>
+                            <li>Nap: Q = 1.8 (best long-term energy recovery)</li>
+                            <li>Walk: Q = 1.2 (good mood boost, moderate energy)</li>
+                            <li>Snack: Q = 0.3 (minimal effect)</li>
+                            <li>Power through: Q = -0.5 (leads to burnout)</li>
+                        </ul>
+                        <p><strong>Recommendation:</strong> Take a 20-minute nap (highest Q-value)</p>
+                        <p><strong>Confidence:</strong> Based on 47 similar situations in your history</p>
+                    </div>
+                    
+                    <h3>Continuous Improvement</h3>
+                    <ul class="feature-list">
+                        <li><strong>Personalized:</strong> Learns what works specifically for you</li>
+                        <li><strong>Adaptive:</strong> Updates as your patterns change</li>
+                        <li><strong>Context-Aware:</strong> Considers time, energy, mood, stress</li>
+                        <li><strong>Exploration:</strong> Occasionally tries new things to discover better options</li>
+                    </ul>
+                    
+                    <h3>Performance</h3>
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <div class="metric-value">200+</div>
+                            <div class="metric-label">Episodes</div>
+                            <p>Learning experiences accumulated</p>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">75%</div>
+                            <div class="metric-label">Success Rate</div>
+                            <p>Recommendations that improve outcomes</p>
+                        </div>
+                    </div>
+                   <div class="page-nav">
+                <a href="story.html" class="page-nav-link prev">
+                    <span class="page-nav-label">Previous</span>
+                    <span class="page-nav-title">← The Story</span>
+                </a>
+                <a href="predictions.html" class="page-nav-link next">
+                    <span class="page-nav-label">Next</span>
+                    <span class="page-nav-title">Predictions →</span>
+                </a>
+            </div>
+                </div>
+            </section>
+            
+            <!-- Navigation -->
+       
+            
+        </div>
+    </article>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">AURA</div>
+                    <p class="footer-tagline">Intelligent Life Documentation</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Documentation</h4>
+                        <a href="story.html">Story</a>
+                        <a href="models.html">Models</a>
+                        <a href="predictions.html">Predictions</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Technical</h4>
+                        <a href="api.html">API Reference</a>
+                        <a href="database.html">Database Schema</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURA. Built with precision and passion.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

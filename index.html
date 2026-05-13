@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA - Intelligent Life Documentation</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <!-- Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav" style="width: 100dvw;">
+        <div class="nav-logo">
+            <a href="index.html">AURA</a>
+        </div>
+        <div class="nav-links">
+            <a href="story.html" class="nav-link">Story</a>
+            <a href="models.html" class="nav-link">Models</a>
+            <a href="predictions.html" class="nav-link">Predictions</a>
+            <a href="api.html" class="nav-link">API</a>
+            <a href="database.html" class="nav-link">Database</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle">
+            <span class="theme-icon">🌙</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="story.html" class="mobile-link">Story</a>
+            <a href="models.html" class="mobile-link">Models</a>
+            <a href="predictions.html" class="mobile-link">Predictions</a>
+            <a href="api.html" class="mobile-link">API</a>
+            <a href="database.html" class="mobile-link">Database</a>
+        </div>
+    </div>
+    
+    <!-- Canvas for Three.js (fallback) -->
+    <canvas id="webgl"></canvas>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">Artificial Intelligence Meets Life</span>
+            <h1 class="hero-title">AURA</h1>
+            <p class="hero-subtitle">Where Mathematics Learns to Understand Humanity</p>
+            <p class="hero-description">
+                Five artificial minds. One mission: decode the patterns of human existence. 
+                This is the complete chronicle of how machine learning transformed raw data 
+                into wisdom, predictions into guidance, and algorithms into understanding.
+            </p>
+            <div class="hero-cta">
+                <a href="story.html" class="btn btn-primary">Begin the Journey</a>
+                <a href="models.html" class="btn btn-secondary">Explore Models</a>
+            </div>
+        </div>
+        
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number" data-count="5">0</div>
+                <div class="stat-label">AI Models</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" data-count="8">0</div>
+                <div class="stat-label">Prediction Types</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" data-count="50">0</div>
+                <div class="stat-label">API Endpoints</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number stat-infinity">∞</div>
+                <div class="stat-label">Possibilities</div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+    
+    <!-- Features Grid -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header" data-scroll data-scroll-speed="0.3">
+                <span class="section-label">Capabilities</span>
+                <h2 class="section-title">Five Minds, One Vision</h2>
+            </div>
+            
+            <div class="features-grid">
+                <a href="models.html#ensemble" class="feature-card">                    <div class="feature-icon">
+                        <!-- Ensemble: three nodes converging -->
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><line x1="12" y1="7" x2="7" y2="17"/><line x1="12" y1="7" x2="17" y2="17"/><line x1="7" y1="17" x2="17" y2="17"/></svg>
+                    </div>
+                    <h3 class="feature-title">The Ensemble</h3>
+                    <p class="feature-desc">Three algorithms voting on every prediction. Democratic consensus achieves 75–85% accuracy.</p>
+                    <span class="feature-link">Explore →</span>
+                </a>
+                
+                <a href="models.html#markov" class="feature-card">                    <div class="feature-icon">
+                        <!-- Oracle: eye / foresight -->
+                        <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <h3 class="feature-title">The Oracle</h3>
+                    <p class="feature-desc">Markov Chain state transitions predict your next day with 70–80% accuracy.</p>
+                    <span class="feature-link">Explore →</span>
+                </a>
+                
+                <a href="models.html#bayesian" class="feature-card">                    <div class="feature-icon">
+                        <!-- Network: connected nodes -->
+                        <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><line x1="8" y1="11" x2="16" y2="6"/><line x1="8" y1="13" x2="16" y2="18"/></svg>
+                    </div>
+                    <h3 class="feature-title">The Network</h3>
+                    <p class="feature-desc">Bayesian networks discover causal relationships, not just correlations.</p>
+                    <span class="feature-link">Explore →</span>
+                </a>
+                
+                <a href="models.html#statistical" class="feature-card">                    <div class="feature-icon">
+                        <!-- Analyst: trend line -->
+                        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h3 class="feature-title">The Analyst</h3>
+                    <p class="feature-desc">Statistical models detect trends, change points, and anomalies with precision.</p>
+                    <span class="feature-link">Explore →</span>
+                </a>
+                
+                <a href="models.html#reinforcement" class="feature-card">                    <div class="feature-icon">
+                        <!-- Learner: refresh / adapt -->
+                        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                    </div>
+                    <h3 class="feature-title">The Learner</h3>
+                    <p class="feature-desc">Reinforcement learning optimizes recommendations based on your actual outcomes.</p>
+                    <span class="feature-link">Explore →</span>
+                </a>
+                
+                <a href="predictions.html" class="feature-card">                    <div class="feature-icon">
+                        <!-- Predictions: target -->
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    </div>
+                    <h3 class="feature-title">Predictions</h3>
+                    <p class="feature-desc">8 types of predictions from energy forecasts to burnout risk assessment.</p>
+                    <span class="feature-link">Explore →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Technology Stack -->
+    <section class="tech-stack">
+        <div class="container">
+            <div class="section-header" data-scroll data-scroll-speed="0.3">
+                <span class="section-label">Technology</span>
+                <h2 class="section-title">Built with Excellence</h2>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-item" data-scroll data-scroll-speed="0.2">
+                    <h4>Machine Learning</h4>
+                    <p>Random Forest, Gradient Boosting, Linear Regression, Markov Chains, Bayesian Networks</p>
+                </div>
+                <div class="tech-item" data-scroll data-scroll-speed="0.25">
+                    <h4>Backend</h4>
+                    <p>Python, Flask, SQLAlchemy, SQLite, NumPy, Pandas, Scikit-learn</p>
+                </div>
+                <div class="tech-item" data-scroll data-scroll-speed="0.3">
+                    <h4>Frontend</h4>
+                    <p>Vue.js 3, TypeScript, Vite, Chart.js, Tailwind CSS</p>
+                </div>
+                <div class="tech-item" data-scroll data-scroll-speed="0.35">
+                    <h4>Architecture</h4>
+                    <p>RESTful API, WebSocket real-time updates, Hybrid storage (DB + Memory)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-scroll data-scroll-speed="0.3">
+                <h2 class="cta-title">Ready to Explore?</h2>
+                <p class="cta-desc">Dive deep into the algorithms, formulas, and decisions that power AURA.</p>
+                <div class="cta-buttons">
+                    <a href="story.html" class="btn btn-primary">Read the Story</a>
+                    <a href="api.html" class="btn btn-secondary">View API Docs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">AURA</div>
+                    <p class="footer-tagline">Intelligent Life Documentation</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Documentation</h4>
+                        <a href="story.html">Story</a>
+                        <a href="models.html">Models</a>
+                        <a href="predictions.html">Predictions</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Technical</h4>
+                        <a href="api.html">API Reference</a>
+                        <a href="database.html">Database Schema</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURA. Built with precision and passion.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

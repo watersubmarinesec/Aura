@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Schema - AURA Documentation</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/database.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav class="nav">
+        <div class="nav-logo"><a href="index.html">AURA</a></div>
+        <div class="nav-links">
+            <a href="story.html" class="nav-link">Story</a>
+            <a href="models.html" class="nav-link">Models</a>
+            <a href="predictions.html" class="nav-link">Predictions</a>
+            <a href="api.html" class="nav-link">API</a>
+            <a href="database.html" class="nav-link active">Database</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span></button>
+        <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="story.html" class="mobile-link">Story</a>
+            <a href="models.html" class="mobile-link">Models</a>
+            <a href="predictions.html" class="mobile-link">Predictions</a>
+            <a href="api.html" class="mobile-link">API</a>
+            <a href="database.html" class="mobile-link">Database</a>
+        </div>
+    </div>
+
+    <canvas id="webgl"></canvas>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <span class="page-label">Chapter V</span>
+                <h1 class="page-title">Database Schema</h1>
+                <p class="page-subtitle">The memory of a life — 15 tables, every dimension captured</p>
+            </div>
+        </div>
+    </section>
+
+    <article class="content">
+        <div class="container-narrow">
+
+            <p class="lead">
+                Every insight AURA produces is grounded in data that persists. SQLite with ACID compliance — 
+                local-first, battle-tested, holding 184 health logs, 176 activity logs, and the complete 
+                architecture of a human life across 15 tables.
+            </p>
+
+            <!-- health_logs -->
+            <section class="db-table">
+                <div class="db-table-header">
+                    <div class="db-table-name">health_logs</div>
+                    <div class="db-table-meta">184 rows · Primary data source</div>
+                </div>
+                <p class="db-table-desc">
+                    The heartbeat of AURA. Every daily entry feeds directly into all five AI models. 
+                    This table is the foundation upon which every prediction is built.
+                </p>
+                <div class="db-schema">
+<pre><code><span class="sk-kw">CREATE TABLE</span> <span class="sk-tbl">health_logs</span> <span class="sk-brace">(</span>
+  <span class="sk-col">id</span>               <span class="sk-type">INTEGER</span>  <span class="sk-kw">PRIMARY KEY</span> <span class="sk-kw">AUTOINCREMENT</span><span class="sk-comma">,</span>
+  <span class="sk-col">date</span>             <span class="sk-type">DATE</span>     <span class="sk-kw">NOT NULL</span> <span class="sk-kw">UNIQUE</span><span class="sk-comma">,</span>
+  <span class="sk-col">mood</span>             <span class="sk-type">FLOAT</span>    <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>  <span class="sk-cm">-- 1.0 – 10.0</span>
+  <span class="sk-col">energy</span>           <span class="sk-type">FLOAT</span>    <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>  <span class="sk-cm">-- 1.0 – 10.0</span>
+  <span class="sk-col">stress</span>           <span class="sk-type">FLOAT</span>    <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>  <span class="sk-cm">-- 1.0 – 10.0</span>
+  <span class="sk-col">sleep_hours</span>      <span class="sk-type">FLOAT</span>    <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">sleep_quality</span>    <span class="sk-type">FLOAT</span><span class="sk-comma">,</span>             <span class="sk-cm">-- 1.0 – 10.0</span>
+  <span class="sk-col">exercise_type</span>    <span class="sk-type">STRING</span><span class="sk-comma">,</span>
+  <span class="sk-col">exercise_minutes</span> <span class="sk-type">FLOAT</span><span class="sk-comma">,</span>
+  <span class="sk-col">water_intake_ml</span>  <span class="sk-type">FLOAT</span><span class="sk-comma">,</span>
+  <span class="sk-col">notes</span>            <span class="sk-type">TEXT</span><span class="sk-comma">,</span>
+  <span class="sk-col">created_at</span>       <span class="sk-type">TIMESTAMP</span> <span class="sk-kw">DEFAULT</span> <span class="sk-fn">CURRENT_TIMESTAMP</span>
+<span class="sk-brace">)</span><span class="sk-semi">;</span>
+
+<span class="sk-kw">CREATE INDEX</span> <span class="sk-idx">idx_health_logs_date</span> <span class="sk-kw">ON</span> <span class="sk-tbl">health_logs</span><span class="sk-brace">(</span><span class="sk-col">date</span><span class="sk-brace">)</span><span class="sk-semi">;</span></code></pre>
+                </div>
+            </section>
+
+            <!-- activity_logs -->
+            <section class="db-table">
+                <div class="db-table-header">
+                    <div class="db-table-name">activity_logs</div>
+                    <div class="db-table-meta">176 rows · Real-time tracking</div>
+                </div>
+                <p class="db-table-desc">
+                    Captures the granular texture of daily life. The before/after energy measurements 
+                    are what allow AURA to learn which activities genuinely energize you versus which 
+                    ones drain you — regardless of what you believe about them.
+                </p>
+                <div class="db-schema">
+<pre><code><span class="sk-kw">CREATE TABLE</span> <span class="sk-tbl">activity_logs</span> <span class="sk-brace">(</span>
+  <span class="sk-col">id</span>               <span class="sk-type">INTEGER</span>   <span class="sk-kw">PRIMARY KEY</span> <span class="sk-kw">AUTOINCREMENT</span><span class="sk-comma">,</span>
+  <span class="sk-col">timestamp</span>        <span class="sk-type">DATETIME</span>  <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">activity</span>         <span class="sk-type">STRING</span>    <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">category</span>         <span class="sk-type">STRING</span>    <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>  <span class="sk-cm">-- exercise|work|social|rest</span>
+  <span class="sk-col">duration_minutes</span> <span class="sk-type">FLOAT</span>     <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">energy_before</span>    <span class="sk-type">FLOAT</span>     <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>  <span class="sk-cm">-- 1.0 – 10.0</span>
+  <span class="sk-col">energy_after</span>     <span class="sk-type">FLOAT</span>     <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>  <span class="sk-cm">-- 1.0 – 10.0</span>
+  <span class="sk-col">mood</span>             <span class="sk-type">FLOAT</span>     <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">notes</span>            <span class="sk-type">TEXT</span>
+<span class="sk-brace">)</span><span class="sk-semi">;</span>
+
+<span class="sk-kw">CREATE INDEX</span> <span class="sk-idx">idx_activity_logs_ts</span> <span class="sk-kw">ON</span> <span class="sk-tbl">activity_logs</span><span class="sk-brace">(</span><span class="sk-col">timestamp</span><span class="sk-brace">)</span><span class="sk-semi">;</span>
+<span class="sk-kw">CREATE INDEX</span> <span class="sk-idx">idx_activity_logs_cat</span> <span class="sk-kw">ON</span> <span class="sk-tbl">activity_logs</span><span class="sk-brace">(</span><span class="sk-col">category</span><span class="sk-brace">)</span><span class="sk-semi">;</span></code></pre>
+                </div>
+            </section>
+
+            <!-- activity_templates -->
+            <section class="db-table">
+                <div class="db-table-header">
+                    <div class="db-table-name">activity_templates</div>
+                    <div class="db-table-meta">20 templates · Reusable definitions</div>
+                </div>
+                <p class="db-table-desc">
+                    Pre-defined activity types that users can select from, ensuring consistent categorization 
+                    across logs and enabling accurate pattern recognition.
+                </p>
+                <div class="db-schema">
+<pre><code><span class="sk-kw">CREATE TABLE</span> <span class="sk-tbl">activity_templates</span> <span class="sk-brace">(</span>
+  <span class="sk-col">id</span>          <span class="sk-type">INTEGER</span> <span class="sk-kw">PRIMARY KEY</span> <span class="sk-kw">AUTOINCREMENT</span><span class="sk-comma">,</span>
+  <span class="sk-col">name</span>        <span class="sk-type">STRING</span>  <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">category</span>    <span class="sk-type">STRING</span>  <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">description</span> <span class="sk-type">TEXT</span><span class="sk-comma">,</span>
+  <span class="sk-col">icon</span>        <span class="sk-type">STRING</span>
+<span class="sk-brace">)</span><span class="sk-semi">;</span></code></pre>
+                </div>
+            </section>
+
+            <!-- goals -->
+            <section class="db-table">
+                <div class="db-table-header">
+                    <div class="db-table-name">goals</div>
+                    <div class="db-table-meta">AI-decomposed objectives</div>
+                </div>
+                <p class="db-table-desc">
+                    User-defined goals that AURA automatically decomposes into measurable milestones, 
+                    tracking progress against AI-predicted trajectories.
+                </p>
+                <div class="db-schema">
+<pre><code><span class="sk-kw">CREATE TABLE</span> <span class="sk-tbl">goals</span> <span class="sk-brace">(</span>
+  <span class="sk-col">id</span>             <span class="sk-type">INTEGER</span>   <span class="sk-kw">PRIMARY KEY</span> <span class="sk-kw">AUTOINCREMENT</span><span class="sk-comma">,</span>
+  <span class="sk-col">title</span>          <span class="sk-type">STRING</span>    <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">target_metric</span>  <span class="sk-type">STRING</span>    <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">target_value</span>   <span class="sk-type">FLOAT</span>     <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">current_value</span>  <span class="sk-type">FLOAT</span><span class="sk-comma">,</span>
+  <span class="sk-col">deadline</span>       <span class="sk-type">DATE</span><span class="sk-comma">,</span>
+  <span class="sk-col">status</span>         <span class="sk-type">STRING</span>    <span class="sk-kw">DEFAULT</span> <span class="sk-str">'active'</span><span class="sk-comma">,</span>
+  <span class="sk-col">milestones</span>     <span class="sk-type">TEXT</span><span class="sk-comma">,</span>      <span class="sk-cm">-- JSON array</span>
+  <span class="sk-col">created_at</span>     <span class="sk-type">TIMESTAMP</span> <span class="sk-kw">DEFAULT</span> <span class="sk-fn">CURRENT_TIMESTAMP</span>
+<span class="sk-brace">)</span><span class="sk-semi">;</span></code></pre>
+                </div>
+            </section>
+
+            <!-- notifications -->
+            <section class="db-table">
+                <div class="db-table-header">
+                    <div class="db-table-name">notifications</div>
+                    <div class="db-table-meta">AI-triggered alerts</div>
+                </div>
+                <p class="db-table-desc">
+                    Intelligent notifications generated by the AI models when patterns cross thresholds — 
+                    burnout warnings, recovery recommendations, performance window alerts.
+                </p>
+                <div class="db-schema">
+<pre><code><span class="sk-kw">CREATE TABLE</span> <span class="sk-tbl">notifications</span> <span class="sk-brace">(</span>
+  <span class="sk-col">id</span>          <span class="sk-type">INTEGER</span>   <span class="sk-kw">PRIMARY KEY</span> <span class="sk-kw">AUTOINCREMENT</span><span class="sk-comma">,</span>
+  <span class="sk-col">type</span>        <span class="sk-type">STRING</span>    <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>  <span class="sk-cm">-- burnout|recovery|performance|insight</span>
+  <span class="sk-col">title</span>       <span class="sk-type">STRING</span>    <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">message</span>     <span class="sk-type">TEXT</span>      <span class="sk-kw">NOT NULL</span><span class="sk-comma">,</span>
+  <span class="sk-col">severity</span>    <span class="sk-type">STRING</span>    <span class="sk-kw">DEFAULT</span> <span class="sk-str">'info'</span><span class="sk-comma">,</span>  <span class="sk-cm">-- info|warning|critical</span>
+  <span class="sk-col">is_read</span>     <span class="sk-type">BOOLEAN</span>   <span class="sk-kw">DEFAULT</span> <span class="sk-bool">FALSE</span><span class="sk-comma">,</span>
+  <span class="sk-col">created_at</span>  <span class="sk-type">TIMESTAMP</span> <span class="sk-kw">DEFAULT</span> <span class="sk-fn">CURRENT_TIMESTAMP</span>
+<span class="sk-brace">)</span><span class="sk-semi">;</span></code></pre>
+                </div>
+            </section>
+
+            <!-- Remaining tables summary -->
+            <section class="db-summary">
+                <h2 class="db-summary-title">Remaining Tables</h2>
+                <div class="db-summary-grid">
+                    <div class="db-summary-item">
+                        <div class="db-summary-name">habits</div>
+                        <div class="db-summary-desc">Daily habit tracking with streak calculation and completion rates</div>
+                    </div>
+                    <div class="db-summary-item">
+                        <div class="db-summary-name">tasks</div>
+                        <div class="db-summary-desc">Task management linked to goals with priority and due dates</div>
+                    </div>
+                    <div class="db-summary-item">
+                        <div class="db-summary-name">journal_entries</div>
+                        <div class="db-summary-desc">Free-form daily journal with mood tagging and sentiment analysis</div>
+                    </div>
+                    <div class="db-summary-item">
+                        <div class="db-summary-name">goal_templates</div>
+                        <div class="db-summary-desc">6 AI-powered goal decomposition templates for common objectives</div>
+                    </div>
+                    <div class="db-summary-item">
+                        <div class="db-summary-name">dropdown_options</div>
+                        <div class="db-summary-desc">39 dynamic dropdown values across 7 categories for consistent input</div>
+                    </div>
+                    <div class="db-summary-item">
+                        <div class="db-summary-name">user_profile</div>
+                        <div class="db-summary-desc">User preferences, timezone, notification settings, and AI parameters</div>
+                    </div>
+                    <div class="db-summary-item">
+                        <div class="db-summary-name">webhooks</div>
+                        <div class="db-summary-desc">Event webhook registrations for external integrations</div>
+                    </div>
+                    <div class="db-summary-item">
+                        <div class="db-summary-name">schedule_confirmations</div>
+                        <div class="db-summary-desc">Scheduled activity confirmations with completion tracking</div>
+                    </div>
+                    <div class="db-summary-item">
+                        <div class="db-summary-name">activity_instances</div>
+                        <div class="db-summary-desc">Individual instances of recurring activities with outcome data</div>
+                    </div>
+                    <div class="db-summary-item">
+                        <div class="db-summary-name">routine_plans</div>
+                        <div class="db-summary-desc">AI-generated daily routine recommendations based on patterns</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="page-nav">
+                <a href="api.html" class="page-nav-link prev">
+                    <span class="page-nav-label">Previous</span>
+                    <span class="page-nav-title">← API Reference</span>
+                </a>
+                <a href="index.html" class="page-nav-link next">
+                    <span class="page-nav-label">Return</span>
+                    <span class="page-nav-title">Back to Home →</span>
+                </a>
+            </div>
+        </div>
+    </article>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">AURA</div>
+                    <p class="footer-tagline">Intelligent Life Documentation</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Documentation</h4>
+                        <a href="story.html">Story</a>
+                        <a href="models.html">Models</a>
+                        <a href="predictions.html">Predictions</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Technical</h4>
+                        <a href="api.html">API Reference</a>
+                        <a href="database.html">Database Schema</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURA. Built with precision and passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

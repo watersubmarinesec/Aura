@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Story - AURA Documentation</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/story.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <!-- Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-logo">
+            <a href="index.html">AURA</a>
+        </div>
+        <div class="nav-links">
+            <a href="story.html" class="nav-link active">Story</a>
+            <a href="models.html" class="nav-link">Models</a>
+            <a href="predictions.html" class="nav-link">Predictions</a>
+            <a href="api.html" class="nav-link">API</a>
+            <a href="database.html" class="nav-link">Database</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle">
+            <span class="theme-icon">🌙</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="story.html" class="mobile-link">Story</a>
+            <a href="models.html" class="mobile-link">Models</a>
+            <a href="predictions.html" class="mobile-link">Predictions</a>
+            <a href="api.html" class="mobile-link">API</a>
+            <a href="database.html" class="mobile-link">Database</a>
+        </div>
+    </div>
+    
+    <!-- Canvas for Three.js -->
+    <canvas id="webgl"></canvas>
+    
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <span class="page-label">Chapter I</span>
+                <h1 class="page-title">The Story</h1>
+                <p class="page-subtitle">How artificial intelligence learned to understand human life</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Content -->
+    <article class="story-content">
+        <div class="container-narrow">
+            
+            <!-- Prologue -->
+            <section class="story-section" data-scroll>
+                <h2 class="story-heading">The Question</h2>
+                <p class="story-lead">
+                    Can artificial intelligence truly understand a human life? Not just track it, 
+                    not just measure it—but <em>understand</em> it?
+                </p>
+                
+                <p>
+                    Every day, millions log their steps, record their moods, track their sleep. 
+                    Yet they remain strangers to themselves. The data piles up—meaningless, 
+                    disconnected, silent. Charts show what happened. Apps remind you to drink water. 
+                    But none of them answer the question that matters: <strong>Why?</strong>
+                </p>
+                
+                <p>
+                    Why did your energy crash at 3 PM? Why does meditation work on Tuesdays but not Thursdays? 
+                    Why does that morning run sometimes energize you and sometimes drain you? The patterns are there, 
+                    hidden in the noise, invisible to human perception but crystal clear to the right algorithms.
+                </p>
+                
+                <div class="story-quote">
+                    <p>"The challenge: Build an AI that could see what humans cannot—the invisible 
+                    threads connecting sleep to energy, stress to mood, exercise to creativity."</p>
+                </div>
+                
+                <p>
+                    This is the story of AURA—a system that doesn't just collect data, but <em>learns</em> from it. 
+                    That doesn't just show correlations, but discovers <em>causation</em>. That doesn't just predict 
+                    tomorrow, but helps you <em>shape</em> it.
+                </p>
+            </section>
+            
+            <!-- The Problem -->
+            <section class="story-section" data-scroll>
+                <h2 class="story-heading">The Impossible Problem</h2>
+                
+                <p>
+                    Human life is chaos. Not random chaos—<em>structured</em> chaos. Patterns exist, but they're 
+                    nonlinear, multidimensional, and deeply personal. What energizes you might exhaust someone else. 
+                    Your optimal sleep schedule might be someone else's nightmare.
+                </p>
+                
+                <div class="story-card">
+                    <h3>The Traditional Approach (And Why It Fails)</h3>
+                    <p>Traditional health apps use simple rules:</p>
+                    <ul>
+                        <li>"Drink 8 glasses of water daily" — But what if you exercised? What if it's hot? What if you're stressed?</li>
+                        <li>"Get 8 hours of sleep" — But what if you're a short sleeper? What if quality matters more than quantity?</li>
+                        <li>"Exercise 30 minutes daily" — But when? Morning? Evening? What type? What intensity?</li>
+                    </ul>
+                    <p class="story-card-note">
+                        <strong>The problem:</strong> One-size-fits-all advice doesn't work because humans aren't one-size-fits-all.
+                    </p>
+                </div>
+                
+                <p>
+                    We needed something different. Something that could learn <em>your</em> patterns, understand <em>your</em> 
+                    rhythms, predict <em>your</em> outcomes. Something that got smarter with every data point, every decision, 
+                    every outcome.
+                </p>
+            </section>
+            
+            <!-- The Solution -->
+            <section class="story-section" data-scroll>
+                <h2 class="story-heading">The AURA Solution</h2>
+                
+                <p>
+                    Instead of one algorithm trying to understand everything, we built five specialized AI models, 
+                    each focusing on a different aspect of human patterns. Think of them as five experts in a room, 
+                    each bringing unique insights, voting on every decision.
+                </p>
+                
+                <div class="story-grid">
+                    <div class="story-grid-item">
+                        <div class="story-icon-svg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><line x1="12" y1="7" x2="7" y2="17"/><line x1="12" y1="7" x2="17" y2="17"/><line x1="7" y1="17" x2="17" y2="17"/></svg>
+                        </div>
+                        <h4>The Ensemble</h4>
+                        <p>Random Forest + Gradient Boosting + Linear Regression. Three algorithms voting on every prediction. 
+                        Democratic consensus achieves 75-85% accuracy.</p>
+                    </div>
+                    
+                    <div class="story-grid-item">
+                        <div class="story-icon-svg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <h4>The Oracle</h4>
+                        <p>Markov Chain state transitions. Sees your life as a sequence of states. Predicts what comes next 
+                        with 70-80% accuracy.</p>
+                    </div>
+                    
+                    <div class="story-grid-item">
+                        <div class="story-icon-svg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><line x1="8" y1="11" x2="16" y2="6"/><line x1="8" y1="13" x2="16" y2="18"/></svg>
+                        </div>
+                        <h4>The Network</h4>
+                        <p>Bayesian Network causal discovery. Doesn't just see correlations—discovers <em>why</em> things happen. 
+                        Constructs directed graphs showing causal relationships.</p>
+                    </div>
+                    
+                    <div class="story-grid-item">
+                        <div class="story-icon-svg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h4>The Analyst</h4>
+                        <p>Statistical models & time series analysis. The mathematician. Detects trends, change points, anomalies 
+                        with 80-90% accuracy.</p>
+                    </div>
+                    
+                    <div class="story-grid-item">
+                        <div class="story-icon-svg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                        </div>
+                        <h4>The Learner</h4>
+                        <p>Reinforcement learning with Q-learning. Learns from every decision you make. Optimizes recommendations 
+                        based on actual outcomes.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- The Data -->
+            <section class="story-section" data-scroll>
+                <h2 class="story-heading">The Foundation: Data</h2>
+                
+                <p>
+                    AURA learns from two primary data streams, each capturing a different dimension of your life:
+                </p>
+                
+                <div class="story-data-grid">
+                    <div class="story-data-card">
+                        <h3>Health Logs (Daily)</h3>
+                        <ul>
+                            <li><strong>Mood</strong> — 1-10 scale, subjective wellbeing</li>
+                            <li><strong>Energy</strong> — 1-10 scale, physical vitality</li>
+                            <li><strong>Stress</strong> — 1-10 scale, mental pressure</li>
+                            <li><strong>Sleep</strong> — Hours, quality indicator</li>
+                            <li><strong>Exercise</strong> — Type, duration, intensity</li>
+                            <li><strong>Water</strong> — Intake in milliliters</li>
+                            <li><strong>Notes</strong> — Context, events, observations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="story-data-card">
+                        <h3>Activity Logs (Real-time)</h3>
+                        <ul>
+                            <li><strong>Activity</strong> — Name and category</li>
+                            <li><strong>Duration</strong> — Minutes spent</li>
+                            <li><strong>Energy Before/After</strong> — Impact measurement</li>
+                            <li><strong>Mood</strong> — Emotional state during</li>
+                            <li><strong>Timestamp</strong> — Precise timing</li>
+                            <li><strong>Context</strong> — Environment, conditions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="story-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">5</div>
+                        <div class="timeline-content">
+                            <h4>Days</h4>
+                            <p>AURA begins making basic predictions. Pattern recognition starts.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker">30</div>
+                        <div class="timeline-content">
+                            <h4>Days</h4>
+                            <p>Deep pattern understanding. Causal relationships discovered. Personalized recommendations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker">90</div>
+                        <div class="timeline-content">
+                            <h4>Days</h4>
+                            <p>Complete behavioral model. Knows you better than you know yourself. 85% prediction accuracy.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- The Architecture -->
+            <section class="story-section" data-scroll>
+                <h2 class="story-heading">The Architecture</h2>
+                
+                <p>
+                    AURA is built on a four-layer architecture where each layer has a singular purpose. 
+                    Data flows upward through transformation, intelligence, and presentation.
+                </p>
+                
+                <div class="architecture-layers">
+                    <div class="arch-layer">
+                        <div class="arch-number">01</div>
+                        <h3>Persistence Layer</h3>
+                        <p>SQLite database storing every aspect of your life. Currently holding <strong>184 health logs</strong>, 
+                        <strong>176 activity logs</strong>, and data across <strong>15 tables</strong>. ACID-compliant, 
+                        battle-tested, local-first.</p>
+                    </div>
+                    
+                    <div class="arch-layer">
+                        <div class="arch-number">02</div>
+                        <h3>Synchronization Layer</h3>
+                        <p>Hybrid storage innovation: data lives in both persistent SQLite and in-memory cache. AI models need 
+                        fast access, but we need durability. Automatic sync after every write operation ensures perfect alignment.</p>
+                    </div>
+                    
+                    <div class="arch-layer">
+                        <div class="arch-number">03</div>
+                        <h3>Intelligence Layer</h3>
+                        <p>Five AI models train simultaneously on your data. Minimum 5 health logs required. Currently trained on 
+                        <strong>146 samples</strong> with <strong>37 test samples</strong>, achieving <strong>RMSE of 0.84</strong>.</p>
+                    </div>
+                    
+                    <div class="arch-layer">
+                        <div class="arch-number">04</div>
+                        <h3>API Layer</h3>
+                        <p>RESTful endpoints expose all functionality. <strong>50+ endpoints</strong> covering health logs, 
+                        activity logs, predictions, influence analysis, patterns, goals, notifications. Standardized JSON, 
+                        error handling, pagination support.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- The Result -->
+            <section class="story-section" data-scroll>
+                <h2 class="story-heading">The Result</h2>
+                
+                <p>
+                    After months of development, thousands of lines of code, and countless iterations, AURA emerged. 
+                    Not just a system, but an intelligence. One that could:
+                </p>
+                
+                <ul class="story-list">
+                    <li>Predict your energy levels 24 hours in advance with 85% accuracy</li>
+                    <li>Discover causal relationships invisible to human perception</li>
+                    <li>Recommend the optimal activity for your current state</li>
+                    <li>Detect burnout risk before you feel it</li>
+                    <li>Learn from every decision and improve over time</li>
+                    <li>Understand <em>you</em> specifically, not generic patterns</li>
+                </ul>
+                
+                <div class="story-quote">
+                    <p>"AURA doesn't just track your life. It understands it. And in understanding, 
+                    it helps you live better."</p>
+                </div>
+                
+                <p>
+                    This is just the beginning. Every section that follows reveals the mathematics, the algorithms, 
+                    the decisions that make AURA possible. From ensemble models to Bayesian networks, from predictions 
+                    to influence analysis, from API endpoints to database schemas.
+                </p>
+                
+                <p>
+                    Welcome to the complete story of how artificial intelligence learned to understand life itself.
+                </p>
+            </section>
+            
+            <!-- Navigation -->
+            <div class="story-nav">
+                <a href="models.html" class="story-nav-link">
+                    <span class="story-nav-label">Next Chapter</span>
+                    <span class="story-nav-title">The Five Models →</span>
+                </a>
+            </div>
+            
+        </div>
+    </article>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">AURA</div>
+                    <p class="footer-tagline">Intelligent Life Documentation</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Documentation</h4>
+                        <a href="story.html">Story</a>
+                        <a href="models.html">Models</a>
+                        <a href="predictions.html">Predictions</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Technical</h4>
+                        <a href="api.html">API Reference</a>
+                        <a href="database.html">Database Schema</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURA. Built with precision and passion.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

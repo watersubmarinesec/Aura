@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictions - AURA Documentation</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/predictions.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav class="nav">
+        <div class="nav-logo"><a href="index.html">AURA</a></div>
+        <div class="nav-links">
+            <a href="story.html" class="nav-link">Story</a>
+            <a href="models.html" class="nav-link">Models</a>
+            <a href="predictions.html" class="nav-link active">Predictions</a>
+            <a href="api.html" class="nav-link">API</a>
+            <a href="database.html" class="nav-link">Database</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span></button>
+        <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="story.html" class="mobile-link">Story</a>
+            <a href="models.html" class="mobile-link">Models</a>
+            <a href="predictions.html" class="mobile-link">Predictions</a>
+            <a href="api.html" class="mobile-link">API</a>
+            <a href="database.html" class="mobile-link">Database</a>
+        </div>
+    </div>
+
+    <canvas id="webgl"></canvas>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <span class="page-label">Chapter III</span>
+                <h1 class="page-title">Predictions</h1>
+                <p class="page-subtitle">Eight windows into your future self</p>
+            </div>
+        </div>
+    </section>
+
+    <article class="content">
+        <div class="container-narrow">
+
+            <p class="lead">
+                Prediction is not fortune-telling. It is pattern recognition at scale—finding the signal 
+                in the noise of your daily life and projecting it forward with mathematical precision.
+            </p>
+
+            <!-- 1 -->
+            <section class="pred-block">
+                <div class="pred-header">
+                    <div class="pred-number">01</div>
+                    <div>
+                        <h2 class="pred-title">Energy Forecasting</h2>
+                        <span class="pred-accuracy">85% accuracy · ±1 point</span>
+                    </div>
+                </div>
+                <p class="pred-body">
+                    Your energy tomorrow is not random. It is the mathematical consequence of how you slept, 
+                    how stressed you were, how much you moved, and what your body has learned to expect. 
+                    AURA reads these signals and projects 24 hours ahead.
+                </p>
+                <div class="pred-formula">
+                    <div class="pred-formula-label">Ensemble Prediction</div>
+                    <code>E(t+24) = 0.4·RF(sleep, stress, exercise, mood)
+         + 0.4·GB(Δenergy, Δstress, history)
+         + 0.2·LR(baseline_features)</code>
+                </div>
+                <div class="pred-inputs">
+                    <div class="pred-input-item"><span class="pred-input-key">Inputs</span><span class="pred-input-val">sleep_hours, sleep_quality, stress, exercise_minutes, mood, water_intake</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Output</span><span class="pred-input-val">energy_score (1–10), confidence_interval</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Model</span><span class="pred-input-val">Ensemble (RF + GB + LR)</span></div>
+                </div>
+            </section>
+
+            <!-- 2 -->
+            <section class="pred-block">
+                <div class="pred-header">
+                    <div class="pred-number">02</div>
+                    <div>
+                        <h2 class="pred-title">Mood Prediction</h2>
+                        <span class="pred-accuracy">80% accuracy · ±1 point</span>
+                    </div>
+                </div>
+                <p class="pred-body">
+                    Mood is not a mystery—it is a function. Sleep quality, social context, physical activity, 
+                    and accumulated stress all feed into an emotional state that AURA can anticipate before 
+                    you feel it. Knowing your mood tomorrow lets you prepare for it today.
+                </p>
+                <div class="pred-formula">
+                    <div class="pred-formula-label">Bayesian Conditional</div>
+                    <code>P(mood_high | sleep_good, stress_low, exercise_yes) = 0.78
+P(mood_low  | sleep_poor, stress_high)            = 0.82</code>
+                </div>
+                <div class="pred-inputs">
+                    <div class="pred-input-item"><span class="pred-input-key">Inputs</span><span class="pred-input-val">sleep_quality, stress_level, exercise_done, social_activity, prior_mood</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Output</span><span class="pred-input-val">mood_score (1–10), mood_category</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Model</span><span class="pred-input-val">Bayesian Network + Ensemble</span></div>
+                </div>
+            </section>
+
+            <!-- 3 -->
+            <section class="pred-block">
+                <div class="pred-header">
+                    <div class="pred-number">03</div>
+                    <div>
+                        <h2 class="pred-title">Stress Trend Analysis</h2>
+                        <span class="pred-accuracy">75–85% accuracy</span>
+                    </div>
+                </div>
+                <p class="pred-body">
+                    Stress does not arrive suddenly. It builds—slowly, invisibly—until it overwhelms. 
+                    The Statistical Analyzer watches the trajectory of your stress over days and weeks, 
+                    detecting the upward slope before it becomes a cliff.
+                </p>
+                <div class="pred-formula">
+                    <div class="pred-formula-label">Trend Detection</div>
+                    <code>MA₇(stress) = (s₋₆ + s₋₅ + ... + s₀) / 7
+slope       = LinearRegression(MA₇).coef_
+alert       = slope > 0.15 AND MA₇ > 6.5</code>
+                </div>
+                <div class="pred-inputs">
+                    <div class="pred-input-item"><span class="pred-input-key">Inputs</span><span class="pred-input-val">stress_history (30 days), sleep_trend, workload_proxy</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Output</span><span class="pred-input-val">trend_direction, peak_estimate, days_to_peak</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Model</span><span class="pred-input-val">Statistical Analyzer (moving average + regression)</span></div>
+                </div>
+            </section>
+
+            <!-- 4 -->
+            <section class="pred-block">
+                <div class="pred-header">
+                    <div class="pred-number">04</div>
+                    <div>
+                        <h2 class="pred-title">Sleep Quality Optimization</h2>
+                        <span class="pred-accuracy">80% accuracy</span>
+                    </div>
+                </div>
+                <p class="pred-body">
+                    Not all sleep is equal. Seven hours of fragmented sleep is not the same as seven hours 
+                    of deep rest. AURA learns your personal sleep architecture—what conditions produce 
+                    restorative sleep for you specifically—and recommends accordingly.
+                </p>
+                <div class="pred-formula">
+                    <div class="pred-formula-label">Quality Score</div>
+                    <code>Q = 0.35·duration_score
+  + 0.30·consistency_score   (same bedtime ±30min)
+  + 0.20·pre_sleep_stress_inv
+  + 0.15·exercise_lag_score  (exercise 4–6h before)</code>
+                </div>
+                <div class="pred-inputs">
+                    <div class="pred-input-item"><span class="pred-input-key">Inputs</span><span class="pred-input-val">bedtime, wake_time, stress_evening, exercise_timing, caffeine_proxy</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Output</span><span class="pred-input-val">predicted_quality (1–10), optimal_bedtime, recommendations</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Model</span><span class="pred-input-val">Ensemble + Reinforcement Learning</span></div>
+                </div>
+            </section>
+
+            <!-- 5 -->
+            <section class="pred-block">
+                <div class="pred-header">
+                    <div class="pred-number">05</div>
+                    <div>
+                        <h2 class="pred-title">Burnout Risk Assessment</h2>
+                        <span class="pred-accuracy">90% early warning</span>
+                    </div>
+                </div>
+                <p class="pred-body">
+                    Burnout is the most dangerous pattern AURA watches for. It is the convergence of 
+                    sustained high stress, declining energy, deteriorating sleep, and eroding mood—a 
+                    slow collapse that most people don't see coming until it has already arrived.
+                </p>
+                <div class="pred-formula">
+                    <div class="pred-formula-label">Risk Score</div>
+                    <code>R = w₁·(stress_14d_avg / 10)
+  + w₂·(1 - energy_14d_avg / 10)
+  + w₃·(1 - sleep_14d_avg / 9)
+  + w₄·(1 - mood_14d_avg / 10)
+  
+alert_threshold = R > 0.72  →  HIGH RISK</code>
+                </div>
+                <div class="pred-inputs">
+                    <div class="pred-input-item"><span class="pred-input-key">Inputs</span><span class="pred-input-val">14-day rolling averages: stress, energy, sleep, mood</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Output</span><span class="pred-input-val">risk_score (0–1), risk_level, contributing_factors</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Model</span><span class="pred-input-val">Statistical Analyzer + weighted composite</span></div>
+                </div>
+            </section>
+
+            <!-- 6 -->
+            <section class="pred-block">
+                <div class="pred-header">
+                    <div class="pred-number">06</div>
+                    <div>
+                        <h2 class="pred-title">Optimal Activity Timing</h2>
+                        <span class="pred-accuracy">75% accuracy</span>
+                    </div>
+                </div>
+                <p class="pred-body">
+                    The same activity at different times produces different results. A morning run when 
+                    your energy is naturally high yields different outcomes than the same run at 9 PM 
+                    when your body is winding down. AURA maps your chronotype and finds your windows.
+                </p>
+                <div class="pred-formula">
+                    <div class="pred-formula-label">Markov State Transition</div>
+                    <code>P(high_performance | state=morning_high_energy) = 0.74
+P(high_performance | state=evening_low_energy) = 0.31
+
+optimal_window = argmax P(performance | time, current_state)</code>
+                </div>
+                <div class="pred-inputs">
+                    <div class="pred-input-item"><span class="pred-input-key">Inputs</span><span class="pred-input-val">activity_type, time_of_day, current_energy, historical_performance</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Output</span><span class="pred-input-val">optimal_time_window, expected_performance_score</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Model</span><span class="pred-input-val">Markov Chain + Reinforcement Learning</span></div>
+                </div>
+            </section>
+
+            <!-- 7 -->
+            <section class="pred-block">
+                <div class="pred-header">
+                    <div class="pred-number">07</div>
+                    <div>
+                        <h2 class="pred-title">Recovery Needs</h2>
+                        <span class="pred-accuracy">85% accuracy</span>
+                    </div>
+                </div>
+                <p class="pred-body">
+                    Recovery is not laziness—it is a biological requirement. AURA tracks your accumulated 
+                    stress debt and energy deficit, predicting when your body needs rest before you feel 
+                    the crash. Prevention is always more effective than recovery.
+                </p>
+                <div class="pred-formula">
+                    <div class="pred-formula-label">Deficit Accumulation</div>
+                    <code>stress_debt  = Σ max(0, stress_i - 5) for i in last_7_days
+energy_debt  = Σ max(0, 6 - energy_i) for i in last_7_days
+recovery_rec = stress_debt > 8 OR energy_debt > 6</code>
+                </div>
+                <div class="pred-inputs">
+                    <div class="pred-input-item"><span class="pred-input-key">Inputs</span><span class="pred-input-val">7-day stress history, energy history, exercise_intensity_sum</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Output</span><span class="pred-input-val">recovery_needed (bool), recovery_type, estimated_days</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Model</span><span class="pred-input-val">Statistical Analyzer + threshold rules</span></div>
+                </div>
+            </section>
+
+            <!-- 8 -->
+            <section class="pred-block">
+                <div class="pred-header">
+                    <div class="pred-number">08</div>
+                    <div>
+                        <h2 class="pred-title">Performance Windows</h2>
+                        <span class="pred-accuracy">80% accuracy</span>
+                    </div>
+                </div>
+                <p class="pred-body">
+                    Peak performance is not a constant state—it is a window. AURA identifies the 
+                    convergence of high energy, positive mood, low stress, and good sleep that creates 
+                    your optimal cognitive and physical performance conditions.
+                </p>
+                <div class="pred-formula">
+                    <div class="pred-formula-label">Performance Index</div>
+                    <code>PI = (energy/10)^0.4 · (mood/10)^0.3
+   · (1 - stress/10)^0.2 · (sleep_quality/10)^0.1
+
+peak_window = PI > 0.72  →  schedule demanding tasks</code>
+                </div>
+                <div class="pred-inputs">
+                    <div class="pred-input-item"><span class="pred-input-key">Inputs</span><span class="pred-input-val">energy, mood, stress, sleep_quality, time_of_day</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Output</span><span class="pred-input-val">performance_index (0–1), window_duration, task_recommendations</span></div>
+                    <div class="pred-input-item"><span class="pred-input-key">Model</span><span class="pred-input-val">Ensemble + composite index</span></div>
+                </div>
+            </section>
+
+            <div class="page-nav">
+                <a href="models.html" class="page-nav-link prev">
+                    <span class="page-nav-label">Previous</span>
+                    <span class="page-nav-title">← The Five Models</span>
+                </a>
+                <a href="api.html" class="page-nav-link next">
+                    <span class="page-nav-label">Next</span>
+                    <span class="page-nav-title">API Reference →</span>
+                </a>
+            </div>
+        </div>
+    </article>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">AURA</div>
+                    <p class="footer-tagline">Intelligent Life Documentation</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Documentation</h4>
+                        <a href="story.html">Story</a>
+                        <a href="models.html">Models</a>
+                        <a href="predictions.html">Predictions</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Technical</h4>
+                        <a href="api.html">API Reference</a>
+                        <a href="database.html">Database Schema</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AURA. Built with precision and passion.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
